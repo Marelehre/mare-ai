@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mare AI: ein Roboter, der mit dir Minecraft spielt</title>
+<meta name="description" content="Mare AI ist eine Minecraft-Mod mit einem kleinen fliegenden KI-Roboter. Er hört zu, baut und passt auf dich auf.">
+<meta property="og:title" content="Mare AI">
+<meta property="og:description" content="Ein kleiner KI-Roboter fliegt mit dir durch Minecraft.">
+<meta property="og:image" content="bilder/bild2.webp">
+<meta name="theme-color" content="#47618c">
+<link rel="icon" href="bilder/icon.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<a class="sprung" href="#installieren">Direkt zur Installation</a>
+<canvas id="welt" aria-hidden="true"></canvas>
+
+<header class="kopf">
+  <a class="marke" href="#start"><img src="bilder/icon.png" alt="" width="40" height="40">Mare AI</a>
+  <nav aria-label="Hauptmenü">
+    <a href="#probieren">Ausprobieren</a>
+    <a href="#installieren">Installieren</a>
+    <a class="knopf klein" data-link="curseforge" href="https://www.curseforge.com/minecraft/mc-mods/mare-ai" target="_blank" rel="noopener">CurseForge</a>
+  </nav>
+</header>
+
+<main>
+  <section class="szene anfang" id="start">
+    <div class="halt">
+      <h1><span class="nurlesen">Mare AI. </span>Ein kleiner Roboter spielt mit dir Minecraft.</h1>
+      <div class="unten">
+        <p>Er hört dir zu, baut für dich und passt auf dich auf.</p>
+        <div class="reihe">
+          <a class="knopf" data-link="curseforge" href="https://www.curseforge.com/minecraft/mc-mods/mare-ai" target="_blank" rel="noopener">Zu CurseForge</a>
+          <a class="knopf leer fehlt" data-link="discord" aria-disabled="true">Discord<span class="hinweis">Link kommt noch</span></a>
+        </div>
+        <p class="klein">Für Minecraft 1.20.1 (Forge) und 1.21.4 (NeoForge). <span data-pruefung>CurseForge prüft die Mod noch, erst danach ist sie für alle sichtbar.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="szene">
+    <div class="halt">
+      <h2>„Robi, hörst du mich?“</h2>
+      <div class="visier">
+        <p>Halte <kbd>V</kbd> und rede einfach los. Oder drück <kbd>B</kbd> für sein Fenster. Oder schreib „Robi, …“ in den Chat.</p>
+        <p>Deine Stimme wird direkt auf deinem PC zu Text.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="szene">
+    <div class="halt">
+      <h2>„Robi, bau mir was.“</h2>
+      <div class="visier">
+        <p>Sag, was du willst, und er setzt die Blöcke. Gefällt es dir nicht, macht er es rückgängig.</p>
+        <div class="reihe" role="group" aria-label="Bauwerk wählen">
+          <button type="button" data-bau="haus" aria-pressed="true">Haus</button>
+          <button type="button" data-bau="turm" aria-pressed="false">Turm</button>
+          <button type="button" data-bau="burg" aria-pressed="false">Burg</button>
+          <button type="button" data-bau="pyramide" aria-pressed="false">Pyramide</button>
+          <button type="button" class="still" data-bau="weg">Rückgängig</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="szene">
+    <div class="halt">
+      <h2>„Robi, mach mal Nacht.“</h2>
+      <div class="visier">
+        <p>Uhrzeit und Wetter ändert er auf Zuruf. Auf Servern geht das nur, wenn du Operator bist.</p>
+        <div class="reihe" role="group" aria-label="Tageszeit und Wetter">
+          <button type="button" data-zeit="nacht" aria-pressed="true">Nacht</button>
+          <button type="button" data-zeit="tag" aria-pressed="false">Tag</button>
+          <button type="button" id="regen" aria-pressed="false">Regen</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="szene">
+    <div class="halt">
+      <h2>„Robi, pass auf mich auf.“</h2>
+      <div class="visier">
+        <p>Er sieht, was sich im Dunkeln anschleicht. Er warnt dich und hilft dir im Kampf.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="szene">
+    <div class="halt">
+      <h2>„Robi, verschwinde.“</h2>
+      <div class="visier">
+        <p>Dann ist er weg. Du musst nur seinen Namen rufen, und er taucht wieder auf.</p>
+        <div class="reihe"><button type="button" id="ruf">Robi rufen</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="szene" id="probieren">
+    <div class="halt">
+      <h2>Jetzt du.</h2>
+      <div class="visier">
+        <output id="antwort" for="eingabe">Schreib mir was. Hier kenne ich nur ein paar Befehle, im Spiel antwortet eine echte KI.</output>
+        <form id="chat">
+          <label class="nurlesen" for="eingabe">Nachricht an Robi</label>
+          <input id="eingabe" autocomplete="off" maxlength="80" placeholder="Robi, tanz mal">
+          <button type="submit">Senden</button>
+        </form>
+        <div class="reihe eng" role="group" aria-label="Vorschläge">
+          <button type="button" class="still" data-sag="tanz">Tanzen</button>
+          <button type="button" class="still" data-sag="bau eine burg">Burg bauen</button>
+          <button type="button" class="still" data-sag="schlaf">Schlafen</button>
+          <button type="button" class="still" data-sag="verschwinde">Verschwinden</button>
+        </div>
+        <div class="gesichter" role="group" aria-label="Gesicht wählen">
+          <button type="button" data-gesicht="idle" aria-pressed="true"><img src="bilder/gesicht-idle.webp" alt="Normal"></button>
+          <button type="button" data-gesicht="happy" aria-pressed="false"><img src="bilder/gesicht-happy.webp" alt="Fröhlich"></button>
+          <button type="button" data-gesicht="love" aria-pressed="false"><img src="bilder/gesicht-love.webp" alt="Verliebt"></button>
+          <button type="button" data-gesicht="wink" aria-pressed="false"><img src="bilder/gesicht-wink.webp" alt="Zwinkern"></button>
+          <button type="button" data-gesicht="wow" aria-pressed="false"><img src="bilder/gesicht-wow.webp" alt="Überrascht"></button>
+          <button type="button" data-gesicht="alert" aria-pressed="false"><img src="bilder/gesicht-alert.webp" alt="Wütend"></button>
+          <button type="button" data-gesicht="sad" aria-pressed="false"><img src="bilder/gesicht-sad.webp" alt="Traurig"></button>
+          <button type="button" data-gesicht="think" aria-pressed="false"><img src="bilder/gesicht-think.webp" alt="Nachdenklich"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grund">
+    <section class="schicht erde">
+      <div class="innen">
+        <h2>Was er sonst noch kann</h2>
+        <ul class="kann">
+          <li><strong>Sachen holen.</strong> Er gibt dir Items und sortiert die Kisten in der Nähe.</li>
+          <li><strong>Mitkommen.</strong> Schleichen und Rechtsklick, dann sitzt er auf deiner Hand.</li>
+          <li><strong>Dir gehören.</strong> Name, Charakter und Stimme stellst du selbst ein.</li>
+        </ul>
+        <div class="bilder">
+          <figure class="gross"><img src="bilder/bild2.webp" width="1600" height="800" loading="lazy" alt="Der Roboter winkt und tanzt"><figcaption>Winken und Tanzen</figcaption></figure>
+          <figure><img src="bilder/bild1.webp" width="1600" height="800" loading="lazy" alt="Der Roboter von vorne und von hinten"><figcaption>Von vorne und von hinten</figcaption></figure>
+          <figure><img src="bilder/bild3.webp" width="1600" height="800" loading="lazy" alt="Zwei Gesichter auf seinem Bildschirm, fröhlich und überrascht"><figcaption>Fröhlich und überrascht</figcaption></figure>
+        </div>
+        <p class="klein">Das sind 3D-Bilder vom Modell, keine Screenshots aus dem Spiel. Auch die Blockwelt oben ist nur für diese Seite gebaut.</p>
+      </div>
+    </section>
+
+    <section class="schicht stein" id="installieren">
+      <div class="innen zwei">
+        <div>
+          <h2>So kommt er in dein Spiel</h2>
+          <ol class="schritte">
+            <li><strong>Mod herunterladen.</strong> Nimm die Datei für deine Version: Minecraft 1.20.1 mit Forge oder 1.21.4 mit NeoForge.</li>
+            <li><strong>In den Mods-Ordner legen.</strong> Normalerweise ist das <code>%appdata%\.minecraft\mods</code>. Auf Servern brauchen beide Seiten die Mod.</li>
+            <li><strong>KI einrichten.</strong> Installier <a href="https://ollama.com/download" target="_blank" rel="noopener">Ollama</a> und gib <code>ollama pull qwen3-vl:8b-instruct</code> ein. Oder trag im Spiel mit <kbd>B</kbd> deinen eigenen Cloud-Schlüssel ein.</li>
+            <li><strong>Sprechen, wenn du willst.</strong> Dafür braucht er ffmpeg (<code>winget install Gyan.FFmpeg</code>) und das Whisper-Modell <code>ggml-large-v3-turbo-q5_0.bin</code> im Ordner <code>.robobuddy</code> in deinem Benutzerordner. Schreiben geht immer.</li>
+            <li><strong>Welt starten.</strong> Beim ersten Mal erklärt dir ein kurzes Tutorial alles Weitere.</li>
+          </ol>
+        </div>
+        <aside>
+          <h3>Vorher wissen</h3>
+          <ul>
+            <li>Läuft nur unter Windows.</li>
+            <li>Menüs und Antworten sind auf Deutsch.</li>
+            <li>Ohne KI kann er nicht antworten. Ollama ist gratis, braucht aber eine gute Grafikkarte.</li>
+            <li>Auf Servern dürfen nur Operatoren ihn die Welt verändern lassen.</li>
+            <li>Mit einer Cloud-KI gehen deine Nachrichten an den Anbieter, den du einträgst.</li>
+            <li>Die Mod ist noch eine Beta.</li>
+            <li>Code, Modell und diese Seite sind mit KI gemacht.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="schicht tief" id="links">
+      <div class="innen">
+        <h2>Hol ihn dir</h2>
+        <div class="tueren">
+          <a class="tuer haupt" data-link="curseforge" href="https://www.curseforge.com/minecraft/mc-mods/mare-ai" target="_blank" rel="noopener"><strong>CurseForge</strong><span>Mod herunterladen</span><span class="hinweis" data-pruefung>Wird gerade geprüft</span></a>
+          <a class="tuer fehlt" data-link="discord" aria-disabled="true"><strong>Discord</strong><span>Fragen stellen, Fehler melden</span><span class="hinweis">Link kommt noch</span></a>
+          <a class="tuer fehlt" data-link="portfolio" aria-disabled="true"><strong>Portfolio</strong><span>Was Mare sonst noch macht</span><span class="hinweis">Link kommt noch</span></a>
+        </div>
+        <footer>
+          <p>Mare AI ist kein offizielles Minecraft-Produkt und nicht mit Mojang oder Microsoft verbunden.</p>
+        </footer>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="links.js"></script>
+<script src="seite.js"></script>
+</body>
+</html>

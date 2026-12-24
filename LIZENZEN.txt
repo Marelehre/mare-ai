@@ -1,0 +1,3 @@
+three.js: MIT-Lizenz, Copyright 2010-2026 three.js authors, https://threejs.org
+Schrift Gabarito: SIL Open Font License 1.1, https://openfontlicense.org
+Schrift Atkinson Hyperlegible Next: SIL Open Font License 1.1, https://openfontlicense.org
