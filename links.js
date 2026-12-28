@@ -5,7 +5,7 @@ window.LINKS = {
   discord: "",
   portfolio: "",
 
-  // Auf true stellen, sobald CurseForge die Mod freigegeben hat und du sie veröffentlicht hast.
-  // Dann verschwindet der Hinweis "wird gerade geprüft".
+  // Auf true stellen, sobald man die Dateien auf CurseForge herunterladen kann.
+  // Dann verschwindet der Hinweis "Download kommt bald".
   curseforgeFreigegeben: false,
 };
