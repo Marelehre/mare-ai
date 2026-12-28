@@ -62,7 +62,7 @@ main { position: relative; }
 .halt h1, .halt h2 { text-shadow: .045em .045em 0 #0b2a33b3; }   /* harter Versatz wie bei Blockspielen */
 .unten > p, .kopf a:not(.knopf) { text-shadow: 1.5px 1.5px 0 #0b2a3399; }
 .halt h2 { font-size: clamp(2.6rem, 5.4vw, 5.2rem); max-width: 9.5ch; text-indent: -.4em; padding-left: .4em; margin-left: -.4em; }
-#probieren h2 { text-indent: 0; padding: 0; margin: 0; }
+#try h2 { text-indent: 0; padding: 0; margin: 0; }
 
 .anfang .halt { justify-content: flex-start; padding-top: clamp(5.4rem, 14vh, 8.5rem); }
 .anfang h1 { font-size: clamp(2.3rem, 4.7vw, 4.6rem); max-width: 19ch; }
